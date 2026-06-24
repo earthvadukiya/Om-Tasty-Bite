@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +19,110 @@
   }
 }
 
+/* Base */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Lenis handles smooth scrolling — no native scroll-behavior needed */
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 140, 80, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 140, 80, 0.5);
+}
+
+/* Font classes */
+.font-serif {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+/* ========================================
+   SocialCards / Fan Layout Styles
+   ======================================== */
+
+.fan-layout {
+  /* Base height — matches the ideal layout height at each breakpoint */
+  height: 22rem;        /* < 480px */
+  perspective: 1200px;
+}
+
+@media (min-width: 480px) {
+  .fan-layout { height: 26rem; }
+}
+@media (min-width: 640px) {
+  .fan-layout { height: 28rem; }
+}
+@media (min-width: 768px) {
+  .fan-layout { height: 34rem; }
+}
+@media (min-width: 1024px) {
+  .fan-layout { height: 38rem; }
+}
+
+/* ── Card base ──────────────────────────────── */
+.fan-card {
+  position: absolute;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.4s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+
+  /* Responsive card sizes */
+  width: 9rem;
+  height: 13rem;
+}
+
+@media (min-width: 480px) {
+  .fan-card { width: 10.5rem; height: 15.5rem; }
+}
+@media (min-width: 640px) {
+  .fan-card { width: 13rem; height: 18.5rem; }
+}
+@media (min-width: 768px) {
+  .fan-card { width: 16rem; height: 23rem; }
+}
+@media (min-width: 1024px) {
+  .fan-card { width: 18rem; height: 26rem; }
+}
+
+.fan-card:hover {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Subtle inner border */
+.fan-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(217, 119, 6, 0.2);
+  color: inherit;
 }
